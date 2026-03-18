@@ -155,6 +155,38 @@ end
 
 assert(f(3) == 'a' and f(12) == 'b' and f(26) == 'c' and f(100) == nil)
 
+print "testing 'unless'"
+do  -- basic coverage for 'unless'
+  local x
+
+  unless false then x = 1 end
+  assert(x == 1)
+
+  x = false
+  unless nil then x = 2 end
+  assert(x == 2)
+
+  x = false
+  unless true then x = 3 end
+  assert(x == false)
+
+  x = false
+  unless 10 then x = 4 else x = 5 end
+  assert(x == 5)
+
+  local function g (i)
+    unless i > 0 then
+      return 'a'
+    elseif i < 10 then
+      return 'b'
+    else
+      return 'c'
+    end
+  end
+
+  assert(g(0) == 'a' and g(5) == 'b' and g(20) == 'c')
+end
+
 for i=1,1000 do break; end;
 local n=100;
 local i=3;
@@ -402,5 +434,7 @@ _G.GLOB1 = nil
 -- testing some syntax errors (chosen through 'gcov')
 checkload("for x do", "expected")
 checkload("x:call", "expected")
+checkload("unless true do end", "then")
+checkload("local unless = 1", "<name>")
 
 print'OK'
